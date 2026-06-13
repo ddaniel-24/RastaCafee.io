@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasta Cafe – Bacolod City</title>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:    #C0392B;
+    --gold:   #F1C40F;
+    --green:  #27AE60;
+    --black:  #1A1A1A;
+    --cream:  #FAF4E1;
+    --stripe: 18px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── STRIPE DIVIDER ── */
+  .stripe {
+    height: var(--stripe);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--red)   0px, var(--red)   calc(100%/3),
+      var(--gold)  calc(100%/3), var(--gold)  calc(200%/3),
+      var(--green) calc(200%/3), var(--green) 100%
+    );
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(26,26,26,.95);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    height: 64px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .nav-logo {
+    font-family: 'Righteous', cursive;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: .05em;
+  }
+  .nav-logo span { color: var(--green); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    text-decoration: none;
+    color: var(--cream);
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 6vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(39,174,96,.25) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% -10%, rgba(192,57,43,.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 30% at 80% -5%, rgba(241,196,15,.14) 0%, transparent 60%),
+      var(--black);
+    z-index: 0;
+  }
+  /* Lion of Judah SVG watermark */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Ccircle cx='210' cy='210' r='190' fill='none' stroke='%23F1C40F' stroke-width='3' opacity='.07'/%3E%3Ccircle cx='210' cy='210' r='160' fill='none' stroke='%23F1C40F' stroke-width='1.5' opacity='.05'/%3E%3Ctext x='210' y='250' font-size='180' text-anchor='middle' fill='%23F1C40F' opacity='.06' font-family='serif'%3E✦%3C/text%3E%3C/svg%3E");
+    background-size: 420px;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-size: .75rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    line-height: .95;
+    color: var(--gold);
+    text-shadow: 0 4px 40px rgba(241,196,15,.3);
+    margin-bottom: .4em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--green);
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba(250,244,225,.7);
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: .85em 2.2em;
+    border-radius: 999px;
+    font-family: 'Righteous', cursive;
+    font-size: 1rem;
+    letter-spacing: .08em;
+    text-decoration: none;
+    transition: transform .18s, box-shadow .18s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  .btn-gold { background: var(--gold); color: var(--black); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid rgba(250,244,225,.35);
+    margin-left: 1rem;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-badges {
+    margin-top: 3.5rem;
+    display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+    font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(250,244,225,.55);
+  }
+  .hero-badges span::before { content: '✦ '; color: var(--gold); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 6vw; }
+  .section-label {
+    font-size: .7rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--green); font-weight: 700; margin-bottom: .6rem;
+  }
+  h2 {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--gold);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about-text p {
+    color: rgba(250,244,225,.75);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+  }
+  .about-visual {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+  .vibe-card {
+    background: linear-gradient(135deg, rgba(39,174,96,.15), rgba(192,57,43,.12));
+    border: 1px solid rgba(241,196,15,.2);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .vibe-card .big-num {
+    font-family: 'Righteous', cursive;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .vibe-card p { color: rgba(250,244,225,.6); font-size: .9rem; margin-top: .4rem; }
+  .vibe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .vibe-item {
+    background: rgba(250,244,225,.05);
+    border-radius: 1rem;
+    padding: 1.2rem 1rem;
+    font-size: .85rem;
+    color: rgba(250,244,225,.7);
+    text-align: center;
+  }
+  .vibe-item span { display: block; font-size: 1.6rem; margin-bottom: .3rem; }
+
+  /* ── MENU ── */
+  #menu { background: #111; }
+  .menu-intro {
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 3.5rem;
+    color: rgba(250,244,225,.65);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .menu-card {
+    background: rgba(250,244,225,.04);
+    border: 1px solid rgba(241,196,15,.12);
+    border-radius: 1.25rem;
+    padding: 1.8rem 1.5rem;
+    transition: border-color .25s, transform .2s;
+    cursor: default;
+  }
+  .menu-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .menu-card .emoji { font-size: 2.2rem; margin-bottom: .8rem; }
+  .menu-card h3 {
+    font-family: 'Righteous', cursive;
+    color: var(--cream);
+    font-size: 1.1rem;
+    margin-bottom: .35rem;
+  }
+  .menu-card p { font-size: .85rem; color: rgba(250,244,225,.55); line-height: 1.6; }
+  .menu-card .price {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: .05em;
+  }
+
+  /* ── VIBES (features) ── */
+  #vibes {
+    background: linear-gradient(180deg, #111 0%, var(--black) 100%);
+    text-align: center;
+  }
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+  .feat {
+    flex: 1 1 220px;
+    max-width: 260px;
+    padding: 2rem 1.5rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(39,174,96,.2);
+    background: rgba(39,174,96,.04);
+  }
+  .feat .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .feat h3 { font-family: 'Righteous', cursive; color: var(--gold); margin-bottom: .5rem; }
+  .feat p { font-size: .88rem; color: rgba(250,244,225,.6); line-height: 1.6; }
+
+  /* ── VISIT ── */
+  #visit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .info-block { margin-bottom: 2rem; }
+  .info-block h3 {
+    font-family: 'Righteous', cursive;
+    color: var(--green);
+    font-size: 1rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+  }
+  .info-block p { color: rgba(250,244,225,.7); line-height: 1.7; font-size: .95rem; }
+  .map-placeholder {
+    background: linear-gradient(135deg, rgba(39,174,96,.12), rgba(192,57,43,.08));
+    border: 1px solid rgba(241,196,15,.15);
+    border-radius: 1.5rem;
+    min-height: 320px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 1rem; padding: 2rem;
+  }
+  .map-placeholder .pin { font-size: 3rem; }
+  .map-placeholder p { color: rgba(250,244,225,.55); font-size: .9rem; line-height: 1.6; }
+  .map-placeholder a {
+    display: inline-block;
+    margin-top: .5rem;
+    padding: .65em 1.6em;
+    background: var(--green);
+    color: #fff;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .85rem;
+    text-decoration: none;
+    letter-spacing: .05em;
+    transition: opacity .2s;
+  }
+  .map-placeholder a:hover { opacity: .85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d0d0d;
+    text-align: center;
+    padding: 3rem 6vw;
+    color: rgba(250,244,225,.35);
+    font-size: .82rem;
+  }
+  footer .foot-logo {
+    font-family: 'Righteous', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: .5rem;
+  }
+  footer p { line-height: 1.8; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    #about, #visit { grid-template-columns: 1fr; gap: 2.5rem; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+
+<nav>
+  <div class="nav-logo">Rasta<span>Cafe</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#vibes">Vibes</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">One Love · One Vibe · Bacolod City</p>
+  <h1>Rasta<br><em>Cafe</em></h1>
+  <p class="hero-sub">Where good coffee, good food, and roots music come together. Chill, eat, and let the rhythm move you.</p>
+  <div>
+    <a href="#menu" class="btn btn-gold">See the Menu</a>
+    <a href="#visit" class="btn btn-outline">Find Us</a>
+  </div>
+  <div class="hero-badges">
+    <span>Open Now</span>
+    <span>5.0 Stars on Google</span>
+    <span>100% Recommended</span>
+    <span>Outdoor Seating</span>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2>Good Food,<br>Irie Spirit</h2>
+    <p>Rasta Cafe was born from a love of great burgers, strong coffee, and the timeless soul of reggae music. Tucked in Deca Homes South Bacolod, it's a spot where every plate is made with care and every visit feels like a little escape.</p>
+    <p>Pull up a chair — indoors or out under the open sky — and let the good vibes roll.</p>
+    <a href="#menu" class="btn btn-gold" style="margin-top:1.2rem">Explore the Menu</a>
+  </div>
+  <div class="about-visual">
+    <div class="vibe-card">
+      <div class="big-num">881</div>
+      <p>Posts & Counting — the story keeps growing</p>
+      <div class="vibe-grid">
+        <div class="vibe-item"><span>☕</span>Great Coffee</div>
+        <div class="vibe-item"><span>🍔</span>Juicy Burgers</div>
+        <div class="vibe-item"><span>🌿</span>Chill Vibes</div>
+        <div class="vibe-item"><span>🎵</span>Reggae Sounds</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<!-- MENU -->
+<section id="menu">
+  <div style="text-align:center;">
+    <p class="section-label">What We Serve</p>
+    <h2>The Menu</h2>
+    <p class="menu-intro">Fresh, flavourful, and full of island soul. Every order is made with love.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="emoji">🍔</div>
+      <h3>Rasta Smash Burger</h3>
+      <p>Double smash patty, cheddar, caramelised onion, house Rasta sauce on a toasted brioche bun.</p>
+      <span class="price">Signature Bite</span>
+    </div>
+    <div class="menu-card">
+      <div class="emoji">☕</div>
+      <h3>Roots Brew</h3>
+      <p>Rich, slow-drip black coffee. Strong enough to wake the spirit, smooth enough to sip slow.</p>
+      <span class="price">Daily Ritual</span>
+    </div>
+    <div class="menu-card">
+      <div class="emoji">🥤</div>
+      <h3>Irie Shake</h3>
+      <p>Thick, creamy milkshakes in rotating flavours — chocolate, mango, and more.</p>
+      <span class="price">Chill in a Cup</span>
+    </div>
+    <div class="menu-card">
+      <div class="emoji">🍟</div>
+      <h3>Riddim Fries</h3>
+      <p>Crispy golden fries, seasoned with our house spice blend. The perfect sideman.</p>
+      <span class="price">Classic Side</span>
+    </div>
+    <div class="menu-card">
+      <div class="emoji">🥪</div>
+      <h3>Dread Sub</h3>
+      <p>Packed footlong roll with your choice of filling, fresh vegetables, and zesty dressing.</p>
+      <span class="price">Stacked &amp; Loaded</span>
+    </div>
+    <div class="menu-card">
+      <div class="emoji">🍰</div>
+      <h3>Sweet Livity</h3>
+      <p>Rotating daily desserts made in-house. Ask the crew what's sweet today.</p>
+      <span class="price">Ask Us Today</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIBES -->
+<section id="vibes">
+  <p class="section-label">Why Come Through</p>
+  <h2>The Rasta Cafe Vibe</h2>
+  <div class="features">
+    <div class="feat">
+      <div class="icon">🎶</div>
+      <h3>Reggae All Day</h3>
+      <p>From early morning coffee to late-night bites, roots and reggae set the soundtrack.</p>
+    </div>
+    <div class="feat">
+      <div class="icon">🌿</div>
+      <h3>Outdoor Seating</h3>
+      <p>Breathe easy under open skies. The outdoor setup is made for lingering.</p>
+    </div>
+    <div class="feat">
+      <div class="icon">⭐</div>
+      <h3>5-Star Rated</h3>
+      <p>100% recommended by every customer who's walked through our door.</p>
+    </div>
+    <div class="feat">
+      <div class="icon">❤️</div>
+      <h3>Community Corner</h3>
+      <p>A neighbourhood cafe where everyone's a regular from the first visit.</p>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<!-- VISIT -->
+<section id="visit">
+  <div>
+    <p class="section-label">Come Find Us</p>
+    <h2>Visit<br>Rasta Cafe</h2>
+    <div class="info-block">
+      <h3>📍 Address</h3>
+      <p>Blk 29 Lot 13 Deca Homes South Bacolod<br>Bacolod City, Philippines 6100</p>
+    </div>
+    <div class="info-block">
+      <h3>🕐 Hours</h3>
+      <p>Open Now<br>Check our Facebook page for latest hours.</p>
+    </div>
+    <div class="info-block">
+      <h3>📱 Follow Us</h3>
+      <p>Find us on Facebook as <strong style="color:var(--gold)">Rasta Cafe</strong> for daily specials, posts, and vibes.</p>
+    </div>
+  </div>
+  <div class="map-placeholder">
+    <div class="pin">📍</div>
+    <h3 style="font-family:'Righteous',cursive;color:var(--gold);">Deca Homes South Bacolod</h3>
+    <p>Blk 29 Lot 13, Bacolod City<br>Philippines 6100<br><br>About 1 minute walk from the main road.</p>
+    <a href="https://maps.app.goo.gl/search?q=Rasta+Cafe+Deca+Homes+Bacolod" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<footer>
+  <div class="foot-logo">Rasta Cafe</div>
+  <p>Blk 29 Lot 13 Deca Homes South Bacolod, Bacolod City, Philippines 6100</p>
+  <p style="margin-top:.5rem">One Love &nbsp;·&nbsp; One Vibe &nbsp;·&nbsp; Every Visit</p>
+</footer>
+
+</body>
+</html>
